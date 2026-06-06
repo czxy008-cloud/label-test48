@@ -55,18 +55,25 @@ export class StoriesController {
     return this.storiesService.findOne(id, true);
   }
 
+  @Get(':id/admin')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin', 'expert')
+  findOneAdmin(@Param('id') id: string) {
+    return this.storiesService.findOne(id, false);
+  }
+
   @Patch(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin', 'expert')
   update(@Param('id') id: string, @Body() updateStoryDto: UpdateStoryDto, @Request() req) {
-    return this.storiesService.update(id, updateStoryDto, req.user.id);
+    return this.storiesService.update(id, updateStoryDto, req.user.id, req.user.role);
   }
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')
   remove(@Param('id') id: string, @Request() req) {
-    return this.storiesService.remove(id, req.user.id);
+    return this.storiesService.remove(id, req.user.id, req.user.role);
   }
 
   @Get(':id/transcripts')
@@ -98,7 +105,7 @@ export class StoriesController {
   @Post(':id/tags')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin', 'expert')
-  assignTags(@Param('id') id: string, @Body() dto: any, @Request() req) {
+  assignTags(@Param('id') id: string, @Body() dto: AssignTagsDto, @Request() req) {
     return this.tagsService.assignTagsToStory(id, dto.tagIds, req.user.id);
   }
 }

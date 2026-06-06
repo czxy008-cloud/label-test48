@@ -261,9 +261,8 @@ $$;
 -- ============================================
 
 -- 插入默认管理员用户 (密码: admin123456，实际使用时请修改)
--- 密码哈希需要在应用层生成，这里留空，应用启动时可初始化
 INSERT INTO users (username, email, password_hash, full_name, role)
-VALUES ('admin', 'admin@example.com', '', '系统管理员', 'admin')
+VALUES ('admin', 'admin@example.com', '$2b$10$tqfH1kCo3K7aTkZrej6bUu2uEnmzVJAM2jaypC9EQMnBXQdMWSCdu', '系统管理员', 'admin')
 ON CONFLICT (username) DO NOTHING;
 
 -- 插入标签分类

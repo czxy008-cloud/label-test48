@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, ILike } from 'typeorm';
+import { Repository, Like } from 'typeorm';
 import { Narrator } from '../entities/narrator.entity';
 import { CreateNarratorDto, UpdateNarratorDto, QueryNarratorDto } from './dto/narrator.dto';
 
@@ -21,19 +21,22 @@ export class NarratorsService {
 
   async findAll(query: QueryNarratorDto) {
     const { keyword, page = 1, limit = 10 } = query;
-    const where: any = { isActive: true };
+    
+    const qb = this.narratorsRepository.createQueryBuilder('narrator');
+    qb.where('narrator.isActive = :isActive', { isActive: true });
 
     if (keyword) {
-      where.name = ILike(`%${keyword}%`);
+      qb.andWhere('(narrator.name ILIKE :keyword OR narrator.birthPlace ILIKE :keyword)', {
+        keyword: `%${keyword}%`,
+      });
     }
 
-    const [data, total] = await this.narratorsRepository.findAndCount({
-      where,
-      skip: (page - 1) * limit,
-      take: limit,
-      order: { createdAt: 'DESC' },
-      relations: ['recordedBy'],
-    });
+    qb.orderBy('narrator.createdAt', 'DESC');
+    qb.skip((page - 1) * limit);
+    qb.take(limit);
+    qb.leftJoinAndSelect('narrator.recordedBy', 'recordedBy');
+
+    const [data, total] = await qb.getManyAndCount();
 
     return { data, total, page, limit };
   }

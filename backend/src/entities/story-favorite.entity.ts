@@ -7,19 +7,19 @@ export class StoryFavorite {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ name: 'user_id' })
+  userId: string;
+
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'user_id' })
   user: User;
 
-  @Column({ name: 'user_id', insert: false, update: false })
-  userId: string;
+  @Column({ name: 'story_id' })
+  storyId: string;
 
   @ManyToOne(() => Story, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'story_id' })
   story: Story;
-
-  @Column({ name: 'story_id', insert: false, update: false })
-  storyId: string;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

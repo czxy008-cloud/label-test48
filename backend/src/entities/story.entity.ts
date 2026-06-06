@@ -19,19 +19,19 @@ export class Story {
   @Column({ type: 'text', nullable: true })
   summary: string;
 
+  @Column({ name: 'narrator_id', nullable: true })
+  narratorId: string;
+
   @ManyToOne(() => Narrator, narrator => narrator.stories, { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'narrator_id' })
   narrator: Narrator;
 
-  @Column({ name: 'narrator_id', nullable: true, insert: false, update: false })
-  narratorId: string;
+  @Column({ name: 'collector_id', nullable: true })
+  collectorId: string;
 
   @ManyToOne(() => User, user => user.collectedStories, { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'collector_id' })
   collector: User;
-
-  @Column({ name: 'collector_id', nullable: true, insert: false, update: false })
-  collectorId: string;
 
   @Column({ name: 'collection_date', type: 'date', nullable: true })
   collectionDate: string;

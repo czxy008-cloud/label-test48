@@ -41,6 +41,26 @@ export class TagsService {
     });
   }
 
+  async findAllCategoriesWithTags() {
+    const categories = await this.tagCategoryRepository.find({
+      where: { isActive: true },
+      order: { sortOrder: 'ASC', createdAt: 'ASC' },
+    });
+
+    const allTags = await this.tagRepository.find({
+      where: { isActive: true },
+      order: { sortOrder: 'ASC', createdAt: 'ASC' },
+    });
+
+    return categories.map(category => {
+      const categoryTags = allTags.filter(t => t.categoryId === category.id);
+      return {
+        ...category,
+        tags: this.buildTree(categoryTags),
+      };
+    });
+  }
+
   async updateCategory(id: string, updateDto: UpdateTagCategoryDto) {
     const category = await this.tagCategoryRepository.findOne({ where: { id } });
     if (!category) {

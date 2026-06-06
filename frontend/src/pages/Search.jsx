@@ -33,8 +33,8 @@ export default function Search() {
 
   const loadTagCategories = async () => {
     try {
-      const { data } = await api.get('/tags', { params: { tree: true } });
-      setTagCategories(Array.isArray(data) ? data : data.data || []);
+      const { data } = await api.get('/tags/categories/with-tags');
+      setTagCategories(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error('加载标签失败:', err);
     }

@@ -103,3 +103,9 @@ export class BatchCreateTranscriptsDto {
   @IsArray()
   transcripts: CreateTranscriptDto[];
 }
+
+export class AssignTagsDto {
+  @IsArray()
+  @IsUUID('all', { each: true })
+  tagIds: string[];
+}

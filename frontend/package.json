@@ -16,7 +16,6 @@
     "axios": "^1.6.2",
     "zustand": "^4.4.7",
     "wavesurfer.js": "^7.6.4",
-    "react-waveform-player": "^1.0.0",
     "lucide-react": "^0.303.0",
     "clsx": "^2.1.0",
     "tailwind-merge": "^2.2.0"

@@ -8,19 +8,19 @@ export class StoryTranscript {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ name: 'story_id' })
+  storyId: string;
+
   @ManyToOne(() => Story, story => story.transcripts, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'story_id' })
   story: Story;
 
-  @Column({ name: 'story_id', insert: false, update: false })
-  storyId: string;
+  @Column({ name: 'audio_id', nullable: true })
+  audioId: string;
 
   @ManyToOne(() => AudioMetadata, audio => audio.transcripts, { onDelete: 'SET NULL' })
   @JoinColumn({ name: 'audio_id' })
   audio: AudioMetadata;
-
-  @Column({ name: 'audio_id', nullable: true, insert: false, update: false })
-  audioId: string;
 
   @Column({ name: 'start_time', type: 'decimal', precision: 10, scale: 3 })
   startTime: number;
@@ -40,12 +40,12 @@ export class StoryTranscript {
   @Column({ name: 'is_verified', default: false })
   isVerified: boolean;
 
+  @Column({ name: 'verified_by', nullable: true })
+  verifiedById: string;
+
   @ManyToOne(() => User)
   @JoinColumn({ name: 'verified_by' })
   verifiedBy: User;
-
-  @Column({ name: 'verified_by', nullable: true, insert: false, update: false })
-  verifiedById: string;
 
   @Column({ name: 'verified_at', nullable: true })
   verifiedAt: Date;

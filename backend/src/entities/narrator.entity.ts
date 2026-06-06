@@ -37,12 +37,12 @@ export class Narrator {
   @Column({ name: 'contact_info', type: 'text', nullable: true })
   contactInfo: string;
 
+  @Column({ name: 'recorded_by', nullable: true })
+  recordedById: string;
+
   @ManyToOne(() => User)
   @JoinColumn({ name: 'recorded_by' })
   recordedBy: User;
-
-  @Column({ name: 'recorded_by', nullable: true, insert: false, update: false })
-  recordedById: string;
 
   @Column({ name: 'is_active', default: true })
   isActive: boolean;

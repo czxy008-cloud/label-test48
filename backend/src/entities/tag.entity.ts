@@ -7,19 +7,19 @@ export class Tag {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ name: 'category_id' })
+  categoryId: string;
+
   @ManyToOne(() => TagCategory, category => category.tags, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'category_id' })
   category: TagCategory;
 
-  @Column({ name: 'category_id', insert: false, update: false })
-  categoryId: string;
+  @Column({ name: 'parent_id', nullable: true })
+  parentId: string;
 
   @ManyToOne(() => Tag, tag => tag.children, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'parent_id' })
   parent: Tag;
-
-  @Column({ name: 'parent_id', nullable: true, insert: false, update: false })
-  parentId: string;
 
   @Column({ length: 100 })
   name: string;

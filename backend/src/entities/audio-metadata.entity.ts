@@ -8,12 +8,12 @@ export class AudioMetadata {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  @Column({ name: 'story_id' })
+  storyId: string;
+
   @ManyToOne(() => Story, story => story.audioFiles, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'story_id' })
   story: Story;
-
-  @Column({ name: 'story_id', insert: false, update: false })
-  storyId: string;
 
   @Column({ name: 'file_name', length: 255 })
   fileName: string;
@@ -45,12 +45,12 @@ export class AudioMetadata {
   @Column({ name: 'waveform_data', type: 'jsonb', nullable: true })
   waveformData: any;
 
+  @Column({ name: 'uploaded_by', nullable: true })
+  uploadedById: string;
+
   @ManyToOne(() => User)
   @JoinColumn({ name: 'uploaded_by' })
   uploadedBy: User;
-
-  @Column({ name: 'uploaded_by', nullable: true, insert: false, update: false })
-  uploadedById: string;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

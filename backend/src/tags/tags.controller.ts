@@ -20,6 +20,11 @@ export class TagsController {
     return this.tagsService.findAllCategories();
   }
 
+  @Get('categories/with-tags')
+  findAllCategoriesWithTags() {
+    return this.tagsService.findAllCategoriesWithTags();
+  }
+
   @Post('categories')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('admin')

@@ -128,13 +128,13 @@ export class StoriesService {
     };
   }
 
-  async update(id: string, updateStoryDto: UpdateStoryDto, userId: string) {
+  async update(id: string, updateStoryDto: UpdateStoryDto, userId: string, userRole: string) {
     const story = await this.storiesRepository.findOne({ where: { id } });
     if (!story) {
       throw new NotFoundException('故事不存在');
     }
 
-    if (story.collectorId !== userId && story.status !== 'admin') {
+    if (story.collectorId !== userId && userRole !== 'admin' && userRole !== 'expert') {
       throw new ForbiddenException('无权限修改此故事');
     }
 
@@ -142,13 +142,13 @@ export class StoriesService {
     return this.findOne(id, false);
   }
 
-  async remove(id: string, userId: string) {
+  async remove(id: string, userId: string, userRole: string) {
     const story = await this.storiesRepository.findOne({ where: { id } });
     if (!story) {
       throw new NotFoundException('故事不存在');
     }
 
-    if (story.collectorId !== userId && story.status !== 'admin') {
+    if (story.collectorId !== userId && userRole !== 'admin') {
       throw new ForbiddenException('无权限删除此故事');
     }
 

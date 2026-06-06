@@ -6,7 +6,7 @@ import { StoryTranscript } from '../entities/story-transcript.entity';
 import { Narrator } from '../entities/narrator.entity';
 import { Tag } from '../entities/tag.entity';
 
-interface SearchResult {
+export interface SearchResult {
   stories: any[];
   transcripts: any[];
   narrators: any[];
@@ -154,15 +154,16 @@ export class SearchService {
   private async searchNarrators(keyword: string, page: number, limit: number) {
     if (!keyword) return { data: [], total: 0 };
 
-    const [data, total] = await this.narratorRepository.findAndCount({
-      where: [
-        { name: `%${keyword}%` as any, isActive: true },
-        { birthPlace: `%${keyword}%` as any, isActive: true },
-      ],
-      skip: (page - 1) * limit,
-      take: limit,
-      order: { createdAt: 'DESC' },
+    const qb = this.narratorRepository.createQueryBuilder('narrator');
+    qb.where('narrator.isActive = :isActive', { isActive: true });
+    qb.andWhere('(narrator.name ILIKE :keyword OR narrator.birthPlace ILIKE :keyword)', {
+      keyword: `%${keyword}%`,
     });
+    qb.orderBy('narrator.createdAt', 'DESC');
+    qb.skip((page - 1) * limit);
+    qb.take(limit);
+
+    const [data, total] = await qb.getManyAndCount();
 
     return { data, total };
   }
