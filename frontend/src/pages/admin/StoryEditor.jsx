@@ -115,9 +115,7 @@ export default function StoryEditor() {
         storyId = data.id;
       }
 
-      if (selectedTags.length > 0) {
-        await api.post(`/stories/${storyId}/tags`, { tagIds: selectedTags });
-      }
+      await api.post(`/stories/${storyId}/tags`, { tagIds: selectedTags });
 
       navigate('/admin/stories');
     } catch (err) {
